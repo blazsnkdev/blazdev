@@ -1,70 +1,44 @@
-# Getting Started with Create React App
+# Camilo Blas · Portfolio v2
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portafolio de una sola página construido con Angular 20, TypeScript y CSS. Incluye modo claro/oscuro persistente, enlaces de contacto, navegación por secciones, menú móvil, animaciones de entrada, tarjetas de proyectos expandibles y diseño responsive. No requiere base de datos ni backend.
 
-## Available Scripts
+## Ejecutar localmente
 
-In the project directory, you can run:
+Requiere Node.js 22.12+ (preferentemente Node 22 o 24 LTS) y npm.
 
-### `npm start`
+```bash
+npm ci
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Abrir http://localhost:4200. Para generar la versión de producción:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm run build
+```
 
-### `npm test`
+La salida es `dist/portfolio-camilo/browser`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Personalización
 
-### `npm run build`
+- `src/app/portfolio.data.ts`: nombre, datos personales, contacto, tecnologías, proyectos, hobbies.
+- `src/app/app.component.html`: textos adicionales, perfil futbolístico, secciones y estructura.
+- `src/app/app.component.css`: diseño visual, tema, animaciones.
+- `public/images/`: logos suministrados por Camilo.
+- La imagen del avatar original se muestra mediante CSS a partir de la captura del sitio anterior, ya que no se adjuntó el JPG original. Para usar tu archivo real, colócalo en `public/images/mi-foto.jpg` y reemplaza la regla `.avatar` por `background-image:url('/images/mi-foto.jpg'); background-size:cover; background-position:center;`.
+- El enlace de Charatec está incluido. Charatec – Gestión, Tendal y Baúl de Aitana no tienen enlaces públicos configurados. Editar el campo `url` cuando quieras publicar enlaces. Verificar las descripciones, tecnologías y contactos antes de publicar.
+- No se ha supuesto tu edad actual ni tus datos de F1 no indicados. Los emblemas de equipos son monogramas decorativos; puedes sustituirlos por sus logos si lo deseas.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Migrar tu repositorio React existente a Angular
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. En tu computadora de casa, abre el repositorio Git original. Confirma que tu trabajo anterior esté guardado y sin cambios pendientes con `git status`.
+2. Actualiza la rama de producción si se llama main: `git switch main` y `git pull --ff-only`.
+3. Conserva una versión anterior: `git branch respaldo-react` y `git push -u origin respaldo-react`.
+4. Crea una rama nueva: `git switch -c portfolio-angular`.
+5. En esa rama elimina los archivos exclusivos de React (por ejemplo, src, public, package.json, lockfile anterior, configuración Vite o CRA) antes de copiar los archivos de este ZIP en la raíz del repositorio. NO elimines la carpeta .git ni los archivos de CI/configuración que sigan siendo necesarios. Respalda recursos que quieras conservar. No copies la carpeta contenedora como subdirectorio salvo que configures Vercel para ello.
+6. Ejecuta `npm ci`, `npm start`, revisa el sitio y ejecuta `npm run build`.
+7. Ejecuta `git add -A`, revisa `git diff --cached --stat`, luego `git commit -m "Migra portafolio a Angular"` y `git push -u origin portfolio-angular`.
+8. Comprueba el despliegue Preview de esa rama en el mismo proyecto Vercel si la integración Git está habilitada. El archivo vercel.json especifica Angular, npm run build y dist/portfolio-camilo/browser. Comprueba que Root Directory sea la raíz del repositorio.
+9. Cuando estés conforme, fusiona la rama a la rama de producción (normalmente main) mediante un Pull Request. Tu dominio puede mantenerse si conservas el mismo proyecto de Vercel y su configuración de dominio.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Si Vercel tenía una configuración manual específica de React, revisa los ajustes de Framework Preset, Build Command, Output Directory y Node.js. No es necesario crear otro repositorio.

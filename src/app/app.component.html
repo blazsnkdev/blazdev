@@ -1,0 +1,228 @@
+<div class="site" [class.light]="light()">
+  <header class="header">
+    <div class="nav-shell">
+      <a class="brand" href="#inicio" (click)="navigate('inicio')" aria-label="Camilo Blas, inicio"><span
+          class="brand-symbol">B<span>.</span></span><span>Blaz<span class="accent">.</span>dev</span></a>
+      <nav [class.open]="menuOpen()" aria-label="Navegación principal">
+        @for (nav of [{id:'inicio',name:'Inicio'},{id:'sobre-mi',name:'Sobre
+        mí'},{id:'tecnologias',name:'Tecnologías'},{id:'proyectos',name:'Proyectos'},{id:'hobbies',name:'Hobbies'}];
+        track nav.id) {
+        <a [href]="'#'+nav.id" [class.active]="currentSection() === nav.id" (click)="navigate(nav.id)">{{nav.name}}</a>
+        }
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-button" (click)="toggleTheme()"
+          [attr.aria-label]="light() ? 'Activar modo oscuro' : 'Activar modo claro'"><lucide-icon
+            [name]="light() ? 'moon' : 'sun'" [size]="19" /></button>
+        <a class="nav-contact" href="#contacto" (click)="navigate('contacto')">Contacto <lucide-icon
+            name="arrow-up-right" [size]="15" /></a>
+        <button type="button" class="theme-button mobile-button" (click)="menuOpen.set(!menuOpen())"
+          [attr.aria-expanded]="menuOpen()" aria-label="Abrir o cerrar menú"><lucide-icon
+            [name]="menuOpen() ? 'x' : 'menu'" [size]="22" /></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero wrap">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="status-dot"></span> DESARROLLADOR FULL STACK · LIMA, PERÚ</div>
+        <h1>Hola, soy<br><span class="gradient-text">Camilo Blas.</span></h1>
+        <p class="hero-role">Código, creatividad y soluciones reales.</p>
+        <p class="hero-description">Desarrollador .NET y Full Stack. Técnico en informática, apasionado por la
+          tecnología y por construir soluciones que hagan más simple el día a día.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#proyectos" (click)="navigate('proyectos')">Explorar proyectos <lucide-icon
+              name="arrow-up-right" [size]="19" /></a>
+          <a class="btn secondary" href="#sobre-mi" (click)="navigate('sobre-mi')">Conóceme <lucide-icon
+              name="arrow-down" [size]="18" /></a>
+        </div>
+        <div class="socials">
+          <a [href]="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><lucide-icon
+              name="github" [size]="21" /></a>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><lucide-icon
+              name="linkedin" [size]="21" /></a>
+          <a [href]="'mailto:'+profile.email" aria-label="Correo electrónico"><lucide-icon name="mail"
+              [size]="21" /></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="aurora"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="profile-card">
+          <div class="profile-top">
+            <div class="profile-dots"><i></i><i></i><i></i></div><span>PROFILE / 01</span>
+          </div>
+          <div class="avatar-ring">
+            <div class="avatar" role="img" aria-label="Avatar de Camilo"></div><span class="avatar-status"></span>
+          </div>
+          <h2>{{profile.shortName}}</h2>
+          <p>Full Stack Developer</p>
+          <div class="profile-location"><lucide-icon name="map-pin" [size]="15" /> {{profile.location}}</div>
+          <div class="profile-bottom"><span><b>Backend</b><small>.NET /
+                C#</small></span><i></i><span><b>Frontend</b><small>Angular</small></span></div>
+        </div>
+        <div class="float-chip chip-one"><img src="images/csharp.webp" alt="C#"><span>C#</span></div>
+        <div class="float-chip chip-two"><img src="images/angular.webp" alt="Angular"><span>Angular</span></div>
+        <div class="float-chip chip-three"><img src="images/supabase.webp" alt="Supabase"><span>Supabase</span></div>
+      </div>
+    </section>
+    <div class="ticker">
+      <div class="wrap ticker-content"><span><lucide-icon name="code-2" [size]="19" /> DESARROLLO WEB</span><span
+          class="ticker-dot">✦</span><span>ARQUITECTURA LIMPIA</span><span class="ticker-dot">✦</span><span>APLICACIONES
+          EMPRESARIALES</span><span class="ticker-dot">✦</span><span>TECNOLOGÍA</span></div>
+    </div>
+
+    <section id="sobre-mi" class="section wrap reveal">
+      <div class="section-heading">
+        <div class="eyebrow">SOBRE MÍ</div>
+        <h2>Más allá del <span class="accent">código.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-main panel">
+          <h3>{{profile.name}}</h3>
+          <p>{{profile.bio}}</p>
+          <p>Disfruto tanto de la lógica de un buen sistema como de un partido de fútbol o de un momento de tranquilidad
+            frente al mar. Mi estilo es personal: mullet, cabello teñido y una forma de ser más tranquila.</p>
+          <div class="tag-row">
+            <span>Introvertido</span><span>Reservado</span><span>Curioso</span><span>Programador</span></div>
+        </div>
+        <div class="about-side">
+          <div class="info-card panel"><span class="info-icon"><lucide-icon name="graduation-cap" [size]="23" /></span>
+            <div>
+              <h3>Formación</h3>
+              <p>{{profile.education}}</p><small>Técnico en informática</small>
+            </div>
+          </div>
+          <div class="info-card panel"><span class="info-icon"><lucide-icon name="briefcase-business"
+                [size]="23" /></span>
+            <div>
+              <h3>Lo que construyo</h3>
+              <p>Aplicaciones full stack, sistemas empresariales y comercio electrónico.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="tecnologias" class="section wrap reveal">
+      <div class="section-heading">
+        <div class="eyebrow">MI STACK</div>
+        <h2>Herramientas que <span class="accent">utilizo.</span></h2>
+      </div>
+      <div class="tech-grid">
+        @for (tech of technologies; track tech.name) {
+        <article class="tech-card panel" [style.--tech-color]="tech.tone">
+          @if (tech.image) {<div class="tech-icon img-icon"><img [src]="tech.image" [alt]="tech.name"></div>} @else {
+          <div class="tech-icon mark-icon">{{tech.mark}}</div>}
+          <div>
+            <h3>{{tech.name}}</h3>
+            <p>{{tech.area}}</p>
+          </div>
+        </article>
+        }
+      </div>
+      <div class="stack-extra"><span>También trabajo con:</span>
+        <div class="tag-row"><span>ASP.NET Core</span><span>Entity Framework</span><span>Clean
+            Architecture</span><span>SOLID</span><span>Design Patterns</span></div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section wrap reveal">
+      <div class="section-heading heading-split">
+        <div>
+          <div class="eyebrow">PORTAFOLIO</div>
+          <h2>Proyectos <span class="accent">seleccionados.</span></h2>
+        </div>
+        <p>Soluciones digitales y sistemas en los que he trabajado.</p>
+      </div>
+      <div class="project-grid">
+        @for (project of projects; track project.name; let i = $index) {
+        <article class="project-card panel" [style.--project-color]="project.color">
+          <div class="project-visual">
+            <div class="project-pattern"></div>
+            <span class="project-kind">{{project.type}}</span><span
+              class="project-mark">{{project.initial}}<small>.</small></span>
+            <div class="project-visual-name">{{project.name}}</div>
+          </div>
+          <div class="project-body">
+            <p class="project-label">{{project.label}}</p>
+            <h3>{{project.name}}</h3>
+            <p>{{project.description}}</p>
+            <div class="tag-row">@for (tag of project.tags; track tag) {<span>{{tag}}</span>}</div>
+            <div class="project-actions"><button type="button" class="text-button" (click)="toggleProject(i)"
+                [attr.aria-expanded]="activeProject() === i">{{activeProject() === i ? 'Ocultar detalles' : 'Ver
+                detalles'}} <lucide-icon name="chevron-down" [class.rotate]="activeProject() === i"
+                  [size]="17" /></button>@if (project.url) {<a class="text-button" [href]="project.url" target="_blank"
+                rel="noopener noreferrer">Visitar <lucide-icon name="external-link" [size]="15" /></a>}</div>
+            @if (activeProject() === i) {<div class="detail-box">{{project.detail}}</div>}
+          </div>
+        </article>
+        }
+      </div>
+    </section>
+    <section id="hobbies" class="section wrap reveal">
+      <div class="section-heading">
+        <div class="eyebrow">LIFE OUTSIDE CODE</div>
+        <h2>Lo que me <span class="accent">apasiona.</span></h2>
+        <p>Mis gustos, mis equipos y mi manera de disfrutar el tiempo libre.</p>
+      </div>
+      <div class="football panel">
+        <div class="football-content">
+          <div class="eyebrow football-eyebrow"><lucide-icon name="circle-dot" [size]="17" /> FÚTBOL / FOOTBALL</div>
+          <h3>El juego bonito.</h3>
+          <p>Disfruto jugando y siguiendo el fútbol europeo, especialmente la Champions League y la Premier League.</p>
+          <div class="team-list">
+            <div class="team"><span class="team-emblem madrid">RM</span>
+              <div><strong>Real Madrid</strong><small>UEFA Champions League</small></div>
+            </div>
+            <div class="team"><span class="team-emblem arsenal">A</span>
+              <div><strong>Arsenal</strong><small>Premier League</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="player-card">
+          <div class="player-head"><span>MI PERFIL DE JUGADOR</span><lucide-icon name="trophy" [size]="20" /></div>
+          <div class="pitch">
+            <div class="pitch-center"></div>
+            <div class="pitch-area"></div>
+            <div class="pitch-area bottom"></div>
+            <div class="player-position"><span>MC</span></div>
+          </div>
+          <div class="player-meta">
+            <div><small>POSICIÓN</small><b>Medio centro</b></div>
+            <div><small>PIE HÁBIL</small><b>Izquierdo</b></div>
+          </div>
+          <div class="player-style">Mediocampista creativo</div>
+        </div>
+      </div>
+      <div class="hobby-grid">
+        @for (hobby of hobbies; track hobby.title) {
+        <article class="hobby-card panel" [style.--hobby-color]="hobby.accent">
+          <div class="hobby-icon"><lucide-icon [name]="hobby.icon" [size]="25" /></div>
+          <h3>{{hobby.title}}</h3>
+          <p>{{hobby.text}}</p>
+        </article>
+        }
+      </div>
+    </section>
+    <section id="contacto" class="wrap contact-section reveal">
+      <div class="contact-panel">
+        <div class="eyebrow">CONTACTO</div>
+        <h2>Construyamos algo <span class="accent">juntos.</span></h2>
+        <p>¿Tienes una idea, un proyecto o quieres conversar sobre tecnología?</p>
+        <div class="hero-actions"><a class="btn primary" [href]="'mailto:'+profile.email"><lucide-icon name="mail"
+              [size]="19" /> Escríbeme</a><a class="btn secondary" [href]="profile.linkedin" target="_blank"
+            rel="noopener noreferrer">LinkedIn <lucide-icon name="arrow-up-right" [size]="17" /></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="#inicio" (click)="navigate('inicio')"><span
+            class="brand-symbol">B<span>.</span></span>Blaz<span class="accent">.</span>dev</a><small>© {{year}}
+          Camilo Blas Asto Aiquipa.</small></div><a href="#inicio" class="back-top" (click)="navigate('inicio')">Volver
+        arriba <lucide-icon name="arrow-up" [size]="16" /></a>
+    </div>
+  </footer>
+</div>
